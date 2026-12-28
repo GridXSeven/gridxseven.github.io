@@ -49,11 +49,18 @@ svg{display:block;width:100%;height:auto}
 .lead{font-size:20px}
 .job .one{display:block}
 h2 a,h3 a{text-decoration-thickness:2px;text-decoration-color:var(--coral)}
-summary{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:26px;background:var(--coral);color:var(--deep);font-weight:600;font-size:18px;cursor:pointer;list-style:none}
+summary{display:grid;grid-template-columns:1fr 64px;gap:8px 32px;align-items:center;padding:clamp(28px,4vw,48px);border-radius:28px;background:var(--deep);cursor:pointer;list-style:none}
+summary h2{font-size:clamp(32px,4vw,44px)}
+summary p{grid-row:2;font-size:19px;color:var(--soft)}
+summary i{grid-column:2;grid-row:1/3;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--coral);color:var(--deep)}
+summary i::after{content:"";width:16px;height:16px;margin-top:-8px;border:solid;border-width:0 4px 4px 0;transform:rotate(45deg)}
+[open] summary i::after{margin-top:8px;transform:rotate(-135deg)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:10px;height:10px;margin:-5px 0 0 14px;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg)}
-[open] summary::after{margin-top:6px;transform:rotate(-135deg)}
+summary:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#skills summary{background:var(--coral);color:var(--deep)}
+#skills summary p{color:inherit}
+#skills summary i{background:var(--deep);color:var(--coral)}
 ol{list-style:none;margin:40px 0 0;padding:0}
 li{display:grid;grid-template-columns:300px 1fr;gap:48px;padding-block:24px;border-top:1px solid #2f6d77}
 li h3{font-size:24px}
@@ -83,7 +90,7 @@ footer small{display:block;margin-top:40px;font-size:14px;color:var(--soft)}
 .shot{height:200px}
 .item h3{font-size:24px}
 }
-@media(max-width:860px){li{grid-template-columns:1fr;gap:6px}.about>div{grid-template-columns:1fr}.tags{margin-top:8px}}
+@media(max-width:860px){li{grid-template-columns:1fr;gap:6px}.about>div{grid-template-columns:1fr}summary{grid-template-columns:1fr 48px;gap:8px 16px}summary i{width:48px;height:48px}summary p{font-size:17px}.tags{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -176,7 +183,7 @@ footer small{display:block;margin-top:40px;font-size:14px;color:var(--soft)}
 </div>
 </div></section>
 <section class="job"><div class="wrap one"><details id="skills">
-<summary>Skills</summary>
+<summary><h2>Skills</h2><p>77 skills in 9 areas, from Flutter and iOS to deep learning.</p><i></i></summary>
 <ol>
 <li><h3>Core</h3><div class="tags core"><a href="https://flutter.dev">Flutter</a><a href="https://dart.dev">Dart</a><a href="https://developer.apple.com/ios/">iOS</a><a href="https://developer.android.com">Android</a><a href="https://docs.flutter.dev/app-architecture">Mobile Architecture</a><a href="https://docs.flutter.dev/platform-integration/web">Flutter Web</a><a href="https://en.wikipedia.org/wiki/REST">REST API</a><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API">WebSocket</a></div></li>
 <li><h3>Mobile</h3><div class="tags"><a href="https://riverpod.dev">Riverpod</a><a href="https://en.wikipedia.org/wiki/Thread_%28computing%29">Multithreading</a><a href="https://docs.flutter.dev/perf/isolates">Flutter Isolates</a><a href="https://pub.dev/packages/webview_flutter">Webview</a><a href="https://docs.flutter.dev/ui/navigation/deep-linking">Deep Links</a><a href="https://en.wikipedia.org/wiki/Push_technology">Push Messages</a><a href="https://firebase.google.com/docs/cloud-messaging">FCM</a><a href="https://onesignal.com">OneSignal</a><a href="https://en.wikipedia.org/wiki/Web_mapping">Map Services</a><a href="https://developers.google.com/maps">Google Maps</a><a href="https://en.wikipedia.org/wiki/Live_streaming">Live Streaming</a><a href="https://en.wikipedia.org/wiki/Real-Time_Streaming_Protocol">RTSP</a><a href="https://en.wikipedia.org/wiki/Transcoding">Media Processing</a><a href="https://en.wikipedia.org/wiki/Encryption">Encryption</a></div></li>
@@ -190,7 +197,7 @@ footer small{display:block;margin-top:40px;font-size:14px;color:var(--soft)}
 </ol>
 </details>
 <details id="experience">
-<summary>More showcases</summary>
+<summary><h2>More showcases</h2><p>My own App Store app, AI video, a cursor moved by thought and more.</p><i></i></summary>
 <ol>
 <li><span>2026</span><div><h3><a href="https://apps.apple.com/us/app/maybe-now/id6761648527">Maybe Now</a></h3><p class="role">Own project</p><p>iPhone app that saves things you want to do and picks one that fits your mood, budget and time. Free on the App Store.</p></div></li>
 <li><span>Aug 2025 to Aug 2026</span><div><h3><a href="https://brainrocket.com/">BrainRocket</a></h3><p class="role">Senior Flutter developer</p><p>Mobile development in Flutter, on site in Valencia.</p></div></li>
